@@ -1,0 +1,211 @@
+/* Tracking Timeline */
+.tracking-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+    padding: 0 1rem;
+    position: relative;
+}
+
+.tracking-timeline.cancelled {
+    justify-content: center;
+    background-color: #fee2e2;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+}
+
+.step-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: #e5e7eb;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s;
+    font-size: 0.875rem;
+}
+
+.step-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.timeline-step.active .step-circle {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.timeline-step.active .step-label {
+    color: var(--color-primary);
+}
+
+.step-line {
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #e5e7eb;
+    z-index: -1;
+    transform: translateY(-50%);
+}
+
+.timeline-step.active .step-line {
+    background-color: var(--color-primary);
+}
+
+.timeline-step:last-child .step-line {
+    display: none;
+}
+
+/* Cancellation Buttons */
+.btn-cancel-order {
+    background-color: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+}
+
+.btn-cancel-order:hover {
+    background-color: #fef2f2;
+}
+
+.item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.btn-remove-item {
+    background: transparent;
+    color: #ef4444;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-remove-item:hover {
+    color: #b91c1c;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-desc {
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.reason-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    margin-bottom: 1.5rem;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn-secondary {
+    padding: 0.5rem 1rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-danger {
+    padding: 0.5rem 1rem;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cancellation-history {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--color-border);
+    font-size: 0.875rem;
+}
+
+.history-title {
+    font-weight: 600;
+    color: #b91c1c;
+    margin-bottom: 0.5rem;
+}
+
+.cancellation-history ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.cancellation-history li {
+    padding: 0.5rem;
+    background: #fef2f2;
+    border-radius: var(--radius-md);
+    margin-bottom: 0.5rem;
+    color: #7f1d1d;
+}
